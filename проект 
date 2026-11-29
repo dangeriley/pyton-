@@ -1,0 +1,51 @@
+import SwiftUI
+
+struct ContentView: View {
+    // Переменная состояния: экран автоматически обновится, когда count изменится
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 30) {
+            Text("Счётчик")
+                .font(.title)
+                .foregroundColor(.gray)
+
+            // Отображение текущего числа
+            Text("\(count)")
+                .font(.system(size: 80, weight: .bold))
+
+            // Горизонтальный ряд с кнопками
+            HStack(spacing: 20) {
+                Button("-1") {
+                    count -= 1
+                }
+                .font(.title)
+                .frame(width: 80, height: 60)
+                .background(Color.red.opacity(0.2))
+                .foregroundColor(.red)
+                .cornerRadius(15)
+
+                Button("+1") {
+                    count += 1
+                }
+                .font(.title)
+                .frame(width: 80, height: 60)
+                .background(Color.green.opacity(0.2))
+                .foregroundColor(.green)
+                .cornerRadius(15)
+            }
+
+            // Кнопка сброса
+            Button("Сбросить") {
+                count = 0
+            }
+            .foregroundColor(.blue)
+            .padding(.top, 10)
+        }
+    }
+}
+
+// Предпросмотр экрана в Xcode
+#Preview {
+    ContentView()
+}
