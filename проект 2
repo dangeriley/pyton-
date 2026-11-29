@@ -1,0 +1,28 @@
+import Foundation
+
+// Загадываем случайное число от 1 до 100
+let secretNumber = Int.random(in: 1...100)
+var attempts = 0
+
+print("Я загадал число от 1 до 100. Попробуй угадать!")
+
+while true {
+    print("Введи число: ", terminator: "")
+
+    // Читаем ввод пользователя из консоли и переводим в Int
+    guard let input = readLine(), let guess = Int(input) else {
+        print("Нужно ввести целое число.")
+        continue
+    }
+
+    attempts += 1
+
+    if guess < secretNumber {
+        print("Больше!")
+    } else if guess > secretNumber {
+        print("Меньше!")
+    } else {
+        print("Угадал! Число было \(secretNumber). Попыток: \(attempts)")
+        break
+    }
+}
